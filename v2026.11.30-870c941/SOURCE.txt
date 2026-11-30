@@ -1,0 +1,3 @@
+Built from tangency-labs/pcbcraft at commit 870c9413477cbd93e202555a6a1081ba530f3c66
+https://github.com/tangency-labs/pcbcraft/tree/870c9413477cbd93e202555a6a1081ba530f3c66
+Built with wasm-opt disabled (data-wasm-opt="0"); no other changes.
