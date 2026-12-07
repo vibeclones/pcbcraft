@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>PCBCraft</title>
+  <meta name="description" content="Electronics design that feels like KiCad, built for people and agents to work on the same board.">
+  <meta name="theme-color" content="#272b34">
+  
+<script type="module">
+import init, * as bindings from './pcbcraft-web-fdfe2d77ce78a2ab.js';
+const wasm = await init({ module_or_path: './pcbcraft-web-fdfe2d77ce78a2ab_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #272b34; }
+    #pcbcraft_canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #pcbcraft_loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      color: #dee2e8; font: 14px system-ui, sans-serif; background: #272b34; z-index: 10; }
+  </style>
+<link rel="modulepreload" href="./pcbcraft-web-fdfe2d77ce78a2ab.js" crossorigin="anonymous" integrity="sha384-Eax4siqAekO+O1pm43DYjQMr6F+ZUJhkPIq7pW0H6OxHavfxDoHGZLVzPRlK3evM"><link rel="modulepreload" href="./snippets/pcbcraft-app-b463debe35c01180/inline6.js" crossorigin="anonymous" integrity="sha384-kGhZq4yF2OFN8D2vk/5xp66I07sd4EKaj5nNwyvj7I1CAN1Mo/m880VBe7mlWxUN"><link rel="modulepreload" href="./snippets/pcbcraft-app-b463debe35c01180/inline5.js" crossorigin="anonymous" integrity="sha384-pIflIF9WiMzXQu1cPf8t5MesTXAi2P8FFboJl47M7XFgGVzNXokuhiDyDirOu0j/"><link rel="modulepreload" href="./snippets/pcbcraft-app-b463debe35c01180/inline7.js" crossorigin="anonymous" integrity="sha384-WdFPS5bwuZ3UsY0YA+OBrqq/ceOa9Qa3fD7TpyEShtQMxtVXimTr4ijli0/a7rsy"><link rel="modulepreload" href="./snippets/pcbcraft-app-b463debe35c01180/inline3.js" crossorigin="anonymous" integrity="sha384-TAuhVcGm5rtZA8ZNzQ/ACaGnSmMi/WuCe/lDI2E0dq4yK+TGnqPl5ur1VXd5UWcu"><link rel="modulepreload" href="./snippets/pcbcraft-app-b463debe35c01180/inline4.js" crossorigin="anonymous" integrity="sha384-828ty25s9v1LHZEIYDugVY70H1Hyd9DxFqx9FEBCdITgtdyYns97aaIsy+HWbJKa"><link rel="modulepreload" href="./snippets/pcbcraft-app-b463debe35c01180/inline1.js" crossorigin="anonymous" integrity="sha384-qFgeuTUaGqbkVP9XUp80D/RH3LabkOHs9CVXk3xcxzE1bUaC1RkLmN+T1E5z2szm"><link rel="modulepreload" href="./snippets/pcbcraft-app-b463debe35c01180/inline2.js" crossorigin="anonymous" integrity="sha384-H+yZvJJvpKvyMfODC4lR0zrQsLmSi9ENLNWyjhrH+qmI9/lgLgZenUmlDy3nQJ/E"><link rel="modulepreload" href="./snippets/pcbcraft-app-b463debe35c01180/inline0.js" crossorigin="anonymous" integrity="sha384-TeqdGuodmn9l+hPdrgYR7Y/+jLDXcYc7U7QQhqHqbrIOT2/V72KQa65zr+4hh4HR"><link rel="preload" href="./pcbcraft-web-fdfe2d77ce78a2ab_bg.wasm" crossorigin="anonymous" integrity="sha384-paYqqnz1BbCu1vkGalZsGG2/WTvN3TocBZJefCqbfKpTWm7S0RHgRslGTOQxmWJb" as="fetch" type="application/wasm"></head>
+<body>
+  <canvas id="pcbcraft_canvas"></canvas>
+  <div id="pcbcraft_loading" role="status">Loading PCBCraft&hellip;</div>
+</body>
+</html>
