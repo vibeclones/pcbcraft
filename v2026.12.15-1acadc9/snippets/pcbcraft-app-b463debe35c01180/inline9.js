@@ -1,0 +1,2 @@
+
+export function pickArtworkFile(limit){return new Promise((resolve,reject)=>{const input=document.createElement('input');input.type='file';input.accept='.svg,.dxf,image/svg+xml';input.oncancel=()=>resolve(null);input.onchange=async()=>{try{const file=input.files[0];if(!file)return resolve(null);if(file.size>limit)throw new Error('An artwork file is at most '+(limit>>20)+' MiB.');resolve([file.name,await file.arrayBuffer()]);}catch(error){reject(error);}};input.click();});}
