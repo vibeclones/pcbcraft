@@ -1,0 +1,2 @@
+
+export function pickThemeFile(limit){return new Promise((resolve,reject)=>{const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.oncancel=()=>resolve(null);input.onchange=async()=>{try{const file=input.files[0];if(!file)return resolve(null);if(file.size>limit)throw new Error('A theme file is at most '+(limit/1024)+' KiB.');resolve(await file.arrayBuffer());}catch(error){reject(error);}};input.click();});}

@@ -1,0 +1,3 @@
+
+export function pickSchemeFile(limit){return new Promise((resolve,reject)=>{const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.oncancel=()=>resolve(null);input.onchange=async()=>{try{const file=input.files[0];if(!file)return resolve(null);if(file.size>limit)throw new Error('A color scheme file is at most '+(limit/1024)+' KiB.');resolve(await file.arrayBuffer());}catch(error){reject(error);}};input.click();});}
+export function downloadSchemeFile(text,name){const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
